@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOTBALL MANAGER</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f2;
+    color: #17251d;
+}
+header {
+    background: #075b35;
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+}
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+header p {
+    margin-bottom: 0;
+    color: #d4f5df;
+}
+nav {
+    display: flex;
+    justify-content: space-around;
+    background: #06472c;
+    padding: 13px 3px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+.hero {
+    background: linear-gradient(135deg,#075b35,#0ca65b);
+    color: white;
+    margin: 15px;
+    padding: 28px 18px;
+    border-radius: 15px;
+    text-align: center;
+}
+.hero h2 {
+    font-size: 25px;
+}
+.hero button {
+    background: white;
+    color: #075b35;
+}
+.container {
+    padding: 15px;
+}
+.card {
+    background: white;
+    padding: 18px;
+    margin-bottom: 16px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px #00000010;
+}
+.card h2 {
+    color: #08733f;
+    margin-top: 0;
+}
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccd8cf;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+button {
+    background: #078447;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.submit {
+    width: 100%;
+}
+#preview {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: none;
+    margin: 10px auto;
+}
+.info {
+    background: #e6f7ed;
+    padding: 13px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+footer {
+    background: #06472c;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚽ FOOTBALL MANAGER</h1>
+    <p>Football Tournament Management System</p>
+</header>
+
+<nav>
+    <a href="#home">হোম</a>
+    <a href="#register">রেজিস্ট্রেশন</a>
+    <a href="#tournament">টুর্নামেন্ট</a>
+    <a href="#contact">যোগাযোগ</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>WELCOME TO FOOTBALL MANAGER</h2>
+    <p>আপনার ফুটবল, আপনার টুর্নামেন্ট!</p>
+    <p>খেলোয়াড় হোন, দল গড়ুন, টুর্নামেন্টে অংশ নিন।</p>
+    <button onclick="document.getElementById('register').scrollIntoView()">
+        খেলোয়াড় রেজিস্ট্রেশন
+    </button>
+</section>
+
+<div class="container">
+
+<section class="card" id="tournament">
+    <h2>🏆 টুর্নামেন্ট তথ্য</h2>
+    <div class="info">
+        <b>চলমান টুর্নামেন্ট</b>
+        <p>এখনো কোনো টুর্নামেন্ট যুক্ত করা হয়নি।</p>
+    </div>
+    <div class="info">
+        <b>আসন্ন ম্যাচ</b>
+        <p>ম্যাচের সময়সূচি এখানে প্রকাশ করা হবে।</p>
+    </div>
+    <div class="info">
+        <b>পয়েন্ট টেবিল</b>
+        <p>দলগুলোর পয়েন্ট এখানে দেখা যাবে।</p>
+    </div>
+</section>
+
+<section class="card" id="register">
+    <h2>👤 খেলোয়াড় রেজিস্ট্রেশন</h2>
+    <p>নিচের ফর্ম পূরণ করে রেজিস্ট্রেশনের জন্য প্রস্তুত হও।</p>
+
+    <form id="playerForm">
+
+        <label>খেলোয়াড়ের পূর্ণ নাম</label>
+        <input type="text" id="playerName" placeholder="আপনার নাম" required>
+
+        <label>মোবাইল নম্বর</label>
+        <input type="tel" id="phone" placeholder="মোবাইল নম্বর" required>
+
+        <label>বয়স</label>
+        <input type="number" id="age" placeholder="আপনার বয়স" min="13" max="60" required>
+
+        <label>খেলার পজিশন</label>
+        <select id="position" required>
+            <option value="">পজিশন নির্বাচন করুন</option>
+            <option>Goalkeeper</option>
+            <option>Defender</option>
+            <option>Midfielder</option>
+            <option>Forward</option>
+        </select>
+
+        <label>আপনার দলের নাম</label>
+        <input type="text" id="team" placeholder="দলের নাম" required>
+
+        <label>আপনার ছবি আপলোড করুন</label>
+        <input type="file" id="photo" accept="image/*" required>
+
+        <img id="preview" alt="Player Photo Preview">
+
+        <button class="submit" type="submit">
+            রেজিস্ট্রেশন করুন
+        </button>
+
+    </form>
+</section>
+
+<section class="card">
+    <h2>📢 সর্বশেষ ঘোষণা</h2>
+    <p>টুর্নামেন্টের সকল আপডেট এখানে প্রকাশ করা হবে।</p>
+</section>
+
+<section class="card" id="contact">
+    <h2>📞 যোগাযোগ</h2>
+    <p>FOOTBALL MANAGER</p>
+    <p>সকল ফুটবলপ্রেমীদের জন্য একটি প্ল্যাটফর্ম।</p>
+</section>
+
+</div>
+
+<footer>
+    <h3>⚽ FOOTBALL MANAGER</h3>
+    <p>Powered by ONTOR</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+const photo = document.getElementById("photo");
+const preview = document.getElementById("preview");
+
+photo.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+});
+
+document.getElementById("playerForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("ফর্মটি তৈরি হয়েছে! অনলাইন রেজিস্ট্রেশন চালু করতে Firebase যুক্ত করতে হবে।");
+});
+</script>
+
+</body>
+</html>
